@@ -263,24 +263,45 @@ button{font:inherit;color:inherit;cursor:pointer;}
 /* ---------- Video modal ---------- */
 .modal{
   position:fixed;inset:0;z-index:100;
+  box-sizing:border-box;
+  width:auto;
+  height:100vh;
+  height:100dvh;
   background:rgba(10,8,6,.96);
   display:none;
   flex-direction:column;
   align-items:center;
   justify-content:center;
   gap:22px;
-  padding:calc(env(safe-area-inset-top,0px) + 18px) 18px calc(env(safe-area-inset-bottom,0px) + 18px);
+  padding:
+    calc(env(safe-area-inset-top,0px) + 18px)
+    calc(env(safe-area-inset-right,0px) + 18px)
+    calc(env(safe-area-inset-bottom,0px) + 18px)
+    calc(env(safe-area-inset-left,0px) + 18px);
 }
 .modal.open{display:flex;}
 .modal .player{
-  width:min(100%,calc((100vh - 220px) * 16 / 9));
-  aspect-ratio:16/9;
+  /* content-box so aspect-ratio is the iframe's box; the 6px brass border sits outside it */
+  flex:0 0 auto;
+  box-sizing:content-box;
+  min-width:0;
+  min-height:0;
+  width:min(calc(100% - 12px),calc((100vh - 36px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 152px) * 16 / 9));
+  width:min(calc(100% - 12px),calc((100dvh - 36px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 152px) * 16 / 9));
+  aspect-ratio:16 / 9;
   background:#000;
   border:6px solid var(--brass);
   border-radius:22px;
   overflow:hidden;
 }
-.modal iframe{width:100%;height:100%;border:0;display:block;}
+.modal iframe{
+  width:100%;
+  height:100%;
+  border:0;
+  display:block;
+  aspect-ratio:16 / 9;
+}
+.modal .close-btn{flex:0 0 auto;max-width:100%;}
 .close-btn{
   display:inline-flex;align-items:center;justify-content:center;gap:18px;
   min-height:110px;min-width:340px;
@@ -412,8 +433,22 @@ button{font:inherit;color:inherit;cursor:pointer;}
 
 @media (max-width:700px){
   .big-cards{grid-template-columns:1fr;}
-  .lightbox .stage{inset:130px 16px 30px;}
+  .lightbox .stage{
+    inset:
+      calc(env(safe-area-inset-top,0px) + 104px)
+      16px
+      calc(env(safe-area-inset-bottom,0px) + 124px);
+  }
   .lb-prev,.lb-next{top:auto;bottom:20px;transform:none;height:100px;}
+  .lb-close{height:76px;min-width:110px;font-size:42px;}
+  .jump-row{gap:14px;}
+  .jump-btn{width:calc(50% - 7px);padding:10px;border-width:4px;border-radius:20px;}
+  .jump-btn span{font-size:clamp(18px,4.8vw,26px);}
+  .video-tile .play-badge{width:34%;min-width:52px;border-width:4px;}
+  .video-tile .play-badge::after{
+    border-width:12px 0 12px 20px;
+    margin-left:5px;
+  }
 }
 
 /* Landscape iPad: keep the homepage tile + ELVIS name on one screen */
@@ -501,4 +536,118 @@ button{font:inherit;color:inherit;cursor:pointer;}
   -webkit-line-clamp:2;
   line-clamp:2;
   overflow:hidden;
+}
+
+/* Wide back labels ("← PETER, PAUL & MARY") overlap the centered icon until the row is a real flex line */
+@media (max-width:1100px){
+  .topbar{justify-content:flex-start;gap:12px;}
+  .topbar .left{position:static;transform:none;flex:0 0 auto;}
+}
+
+/* Phones: Home button and banner share one row, never stacked on top of each other */
+@media (max-width:760px){
+  .topbar{justify-content:flex-start;min-height:76px;gap:12px;}
+  .topbar .left{position:static;transform:none;flex:0 0 auto;min-width:0;max-width:calc(100% - 80px);}
+  .topbar .icon-btn{
+    min-width:68px;min-height:68px;
+    max-width:100%;
+    padding:8px 14px;
+    font-size:clamp(16px,4.2vw,26px);
+    line-height:1.05;
+    white-space:normal;
+    text-align:center;
+  }
+  .topbar .icon-btn svg{width:38px;height:38px;}
+  .topbar img.m-icon{flex:0 0 auto;width:68px;max-width:68px;height:auto;}
+  .banner.small{
+    font-size:clamp(20px,5.5vw,34px);
+    padding:10px 16px 12px;
+    flex:1 1 auto;
+    min-width:0;
+    text-align:center;
+  }
+}
+
+/* Portrait phones: keep the big ✕ CLOSE label on one line inside the viewport */
+@media (max-width:520px) and (orientation:portrait){
+  #videoModal .close-btn{
+    min-width:0;
+    padding:12px 28px;
+    font-size:clamp(44px,12vw,64px);
+    white-space:nowrap;
+  }
+}
+
+/* Short landscape (phone turned sideways): video beside a round close button, lightbox controls clear the photo */
+@media (orientation:landscape) and (max-height:540px){
+  .modal:not(.credits-modal){
+    flex-direction:row;
+    gap:12px;
+    padding:
+      calc(env(safe-area-inset-top,0px) + 8px)
+      calc(env(safe-area-inset-right,0px) + 10px)
+      calc(env(safe-area-inset-bottom,0px) + 8px)
+      calc(env(safe-area-inset-left,0px) + 10px);
+  }
+  .modal:not(.credits-modal) .player{
+    width:min(calc(100vw - 140px),calc((100vh - 24px) * 16 / 9));
+    width:min(
+      calc(100% - 108px),
+      calc(100dvw - 140px),
+      calc((100dvh - 24px) * 16 / 9),
+      calc((100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 36px) * 16 / 9)
+    );
+    aspect-ratio:16 / 9;
+  }
+  .modal:not(.credits-modal) .close-btn{
+    flex:0 0 auto;
+    align-self:center;
+    position:relative;
+    min-width:84px;
+    min-height:84px;
+    width:84px;
+    height:84px;
+    padding:12px 18px;
+    border-radius:50%;
+    font-size:38px;
+    line-height:1;
+    gap:0;
+    overflow:hidden;
+    color:transparent;
+  }
+  .modal:not(.credits-modal) .close-btn::before{
+    content:"✕";
+    color:var(--cream);
+    font-size:38px;
+    line-height:1;
+    position:absolute;
+    inset:0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .topbar{justify-content:flex-start;min-height:76px;gap:12px;}
+  .topbar .left{position:static;transform:none;flex:0 0 auto;}
+  .lightbox .stage{
+    inset:
+      calc(env(safe-area-inset-top,0px) + 80px)
+      calc(env(safe-area-inset-right,0px) + 96px)
+      calc(env(safe-area-inset-bottom,0px) + 16px)
+      calc(env(safe-area-inset-left,0px) + 96px);
+  }
+  .lb-close{
+    height:64px;
+    min-width:88px;
+    font-size:36px;
+    top:calc(env(safe-area-inset-top,0px) + 8px);
+    right:calc(env(safe-area-inset-right,0px) + 10px);
+  }
+  .lb-prev,.lb-next{
+    width:72px;
+    height:92px;
+    font-size:44px;
+    top:56%;
+    bottom:auto;
+    transform:translateY(-50%);
+  }
 }
