@@ -22,7 +22,7 @@ https://zv2ndkjww9-sudo.github.io/Michael-Rocks/ (or any other folder or web add
 | buddy-holly/images/guitars/, buddy-holly/images/buddy-holly/ | g01.jpg – g25.jpg, a01.jpg – a50.jpg |
 | peter-paul-and-mary/index.html | Peter, Paul & Mary main page: banner, big photo, PICTURES and SONGS & VIDEOS cards |
 | peter-paul-and-mary/photos.html | 44 guitar photos + 31 Peter, Paul & Mary photos (75 total) |
-| peter-paul-and-mary/videos.html | 25 video buttons (Puff, The Magic Dragon first), plays inside the page |
+| peter-paul-and-mary/videos.html | 40 video buttons (Puff, The Magic Dragon first), plays inside the page |
 | peter-paul-and-mary/images/guitars/, peter-paul-and-mary/images/peter-paul-and-mary/ | g01.jpg – g44.jpg, a01.jpg – a31.jpg |
 | assets/ | The M icons, iPad home-screen icon, and fonts |
 | styles.css, manifest.json | Look and feel, and the home-screen app settings |
