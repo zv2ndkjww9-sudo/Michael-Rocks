@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Songs &amp; Videos — Michael Rocks!</title>
 <meta name="theme-color" content="#1B1613">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@700&amp;family=Nunito:wght@700;800&amp;display=swap">
-<link rel="stylesheet" href="../styles.css?v=2">
+<link rel="stylesheet" href="../styles.css?v=3">
 </head>
 <body class="videos">
 <div class="page" id="top">
@@ -143,10 +143,39 @@
 <script>
 (function(){
   var modal=document.getElementById('videoModal'), frame=document.getElementById('player');
+  function layoutPlayer(){
+    if(!modal.classList.contains('open')) return;
+    var player=frame.parentElement;
+    var cs=getComputedStyle(modal);
+    var padX=(parseFloat(cs.paddingLeft)||0)+(parseFloat(cs.paddingRight)||0);
+    var padY=(parseFloat(cs.paddingTop)||0)+(parseFloat(cs.paddingBottom)||0);
+    var innerW=modal.clientWidth-padX;
+    var innerH=modal.clientHeight-padY;
+    var btn=document.getElementById('closeVideo');
+    var row=cs.flexDirection.indexOf('row')===0;
+    var gap=parseFloat(row?cs.columnGap:cs.rowGap)||0;
+    var maxW=innerW-(row?btn.offsetWidth+gap:0)-12;
+    var maxH=innerH-(row?0:btn.offsetHeight+gap)-12;
+    if(maxW<16||maxH<9) return;
+    var w=Math.floor(maxW);
+    var h=Math.floor(w*9/16);
+    if(h>maxH){
+      h=Math.floor(maxH);
+      w=Math.floor(h*16/9);
+      h=Math.floor(w*9/16);
+    }
+    player.style.width=(w+12)+'px';
+    player.style.height=(h+12)+'px';
+    player.style.maxWidth=(w+12)+'px';
+    player.style.maxHeight=(h+12)+'px';
+    frame.width=w;
+    frame.height=h;
+  }
   function openVideo(id){
     frame.src='https://www.youtube-nocookie.com/embed/'+id+'?rel=0&playsinline=1&autoplay=1';
     modal.classList.add('open');
     document.body.style.overflow='hidden';
+    layoutPlayer();
   }
   function closeVideo(){
     if(!modal.classList.contains('open')) return;
@@ -167,6 +196,12 @@
   modal.addEventListener('click',function(e){ if(e.target===modal) closeVideo(); });
   document.addEventListener('keydown',function(e){ if(e.key==='Escape') closeVideo(); });
   window.addEventListener('pagehide',closeVideo);
+  window.addEventListener('resize',layoutPlayer);
+  window.addEventListener('orientationchange',function(){
+    layoutPlayer();
+    requestAnimationFrame(layoutPlayer);
+  });
+  if(window.visualViewport) window.visualViewport.addEventListener('resize',layoutPlayer);
   document.getElementById('toTop').addEventListener('click',function(){ window.scrollTo({top:0,behavior:'smooth'}); });
 })();
 </script>
