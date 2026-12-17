@@ -247,8 +247,11 @@ button{font:inherit;color:inherit;cursor:pointer;}
   position:relative;
   display:block;
   width:100%;
+  margin:0;
   padding:0;
   aspect-ratio:4/3;
+  appearance:none;
+  -webkit-appearance:none;
   background:#0f0c0a;
   border:6px solid var(--brass);
   border-radius:var(--radius);
@@ -257,30 +260,122 @@ button{font:inherit;color:inherit;cursor:pointer;}
   transition:transform .12s ease;
 }
 .video-tile:active{transform:scale(.97);}
-.video-tile img{width:100%;height:100%;object-fit:cover;}
+/* Fill the tile's content box directly. A percentage height against aspect-ratio
+   alone can leave the thumbnail stuck to one edge inside the brass border. */
+.video-tile img{
+  position:absolute;
+  inset:0;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center center;
+}
 .video-tile .play-badge{width:30%;min-width:80px;}
 
 /* ---------- Video modal ---------- */
 .modal{
   position:fixed;inset:0;z-index:100;
+  box-sizing:border-box;
   background:rgba(10,8,6,.96);
   display:none;
   flex-direction:column;
   align-items:center;
   justify-content:center;
   gap:22px;
-  padding:calc(env(safe-area-inset-top,0px) + 18px) 18px calc(env(safe-area-inset-bottom,0px) + 18px);
+  /* Insets on every side so a landscape notch cannot clip the player or shift it off center. */
+  padding:
+    calc(env(safe-area-inset-top,0px) + 18px)
+    calc(env(safe-area-inset-right,0px) + 18px)
+    calc(env(safe-area-inset-bottom,0px) + 18px)
+    calc(env(safe-area-inset-left,0px) + 18px);
 }
 .modal.open{display:flex;}
 .modal .player{
-  width:min(100%,calc((100vh - 220px) * 16 / 9));
-  aspect-ratio:16/9;
+  /* Both axes come from --pw. iOS Safari sizes an iframe's height:100% wrong when
+     the only height on this flex item is aspect-ratio (worse across rotation). */
+  position:relative;
+  flex:0 0 auto;
+  box-sizing:content-box;
+  min-width:0;
+  min-height:0;
+  overflow:hidden;
+  isolation:isolate;
+  transform:translateZ(0);
   background:#000;
   border:6px solid var(--brass);
   border-radius:22px;
-  overflow:hidden;
+  --pw:min(
+    calc(100vw - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px) - 36px - 12px),
+    calc((100vh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 36px - 110px - 22px - 12px) * 16 / 9)
+  );
+  width:var(--pw);
+  height:calc(var(--pw) * 9 / 16);
 }
-.modal iframe{width:100%;height:100%;border:0;display:block;}
+.modal iframe{
+  position:absolute;
+  inset:0;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  margin:0;
+  border:0;
+  display:block;
+}
+@supports (width:1dvw){
+  .modal .player{
+    --pw:min(
+      calc(100dvw - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px) - 36px - 12px),
+      calc((100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 36px - 110px - 22px - 12px) * 16 / 9)
+    );
+  }
+}
+/* Phone landscape: the close control sits beside the frame so the 16:9 box can use the short height. */
+@media (orientation:landscape) and (max-height:540px){
+  .modal:not(.credits-modal){
+    flex-direction:row;
+    gap:12px;
+  }
+  .modal:not(.credits-modal) .player{
+    --pw:min(
+      calc(100vw - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px) - 36px - 84px - 12px - 12px),
+      calc((100vh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 36px - 12px) * 16 / 9)
+    );
+  }
+  .modal:not(.credits-modal) .close-btn{
+    flex:0 0 84px;
+    align-self:center;
+    box-sizing:border-box;
+    width:84px;
+    min-width:84px;
+    max-width:84px;
+    height:84px;
+    min-height:84px;
+    max-height:84px;
+    padding:4px 2px;
+    border-width:4px;
+    border-radius:18px;
+    font-size:13px;
+    line-height:1.05;
+    letter-spacing:0;
+    gap:0;
+    white-space:normal;
+    text-align:center;
+    overflow:hidden;
+  }
+}
+@supports (width:1dvw){
+  @media (orientation:landscape) and (max-height:540px){
+    .modal:not(.credits-modal) .player{
+      --pw:min(
+        calc(100dvw - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px) - 36px - 84px - 12px - 12px),
+        calc((100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 36px - 12px) * 16 / 9)
+      );
+    }
+  }
+}
 .close-btn{
   display:inline-flex;align-items:center;justify-content:center;gap:18px;
   min-height:110px;min-width:340px;
