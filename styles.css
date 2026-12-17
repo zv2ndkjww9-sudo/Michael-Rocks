@@ -476,3 +476,29 @@ button{font:inherit;color:inherit;cursor:pointer;}
 
 /* keep tile photos at their aspect ratio (HTML width/height attributes must not set the height) */
 .home .artist-tile .photo{height:auto;}
+
+/* ---------- Video titles under thumbnails ---------- */
+.video-card{
+  display:flex;
+  flex-direction:column;
+  min-width:0;
+}
+.video-title{
+  margin:8px 2px 0;
+  padding:0;
+  border:0;
+  background:none;
+  box-shadow:none;
+  font-family:var(--body);
+  font-weight:600;
+  font-size:clamp(13px, 1.8vw, 16px);
+  line-height:1.25;
+  text-align:center;
+  color:rgba(246, 236, 214, 0.72);
+  cursor:pointer;
+  display:-webkit-box;
+  -webkit-box-orient:vertical;
+  -webkit-line-clamp:2;
+  line-clamp:2;
+  overflow:hidden;
+}
