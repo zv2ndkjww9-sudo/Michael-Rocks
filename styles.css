@@ -662,3 +662,94 @@ button{font:inherit;color:inherit;cursor:pointer;}
     transform:translateY(-50%);
   }
 }
+
+/* ---------- Jukebox (picture pages only) ---------- */
+.jukebox-host{
+  position:fixed;
+  left:-9999px;
+  bottom:0;
+  width:1px;
+  height:1px;
+  opacity:0.001;
+  pointer-events:none;
+  overflow:hidden;
+}
+.jukebox-host iframe{
+  position:absolute;
+  left:0;
+  top:0;
+  width:1px;
+  height:1px;
+  border:0;
+}
+.jukebox-btn{
+  position:fixed;
+  bottom:20px;
+  right:20px;
+  z-index:90;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:84px;
+  height:84px;
+  padding:0;
+  border-radius:50%;
+  border:5px solid var(--brass);
+  background:var(--teal);
+  color:var(--cream);
+  box-shadow:0 8px 22px rgba(0,0,0,.55);
+  -webkit-appearance:none;
+  appearance:none;
+  touch-action:manipulation;
+  -webkit-user-select:none;
+  user-select:none;
+}
+.jukebox-btn svg{width:48px;height:48px;display:block;}
+.jukebox-btn .jukebox-icon-stop{display:none;}
+.jukebox-btn.is-playing .jukebox-icon-note,
+.jukebox-btn.is-loading .jukebox-icon-note{display:none;}
+.jukebox-btn.is-playing .jukebox-icon-stop,
+.jukebox-btn.is-loading .jukebox-icon-stop{display:block;}
+.jukebox-btn:active{transform:scale(.95);}
+.jukebox-btn.is-playing,
+.jukebox-btn.is-loading{
+  background:var(--burgundy);
+  animation:jukebox-pulse 1.8s ease-in-out infinite;
+}
+.jukebox-btn.is-loading{animation-duration:1.05s;}
+@keyframes jukebox-pulse{
+  0%,100%{box-shadow:0 0 0 0 rgba(212,163,74,.55),0 8px 22px rgba(0,0,0,.55);}
+  50%{box-shadow:0 0 18px 6px rgba(212,163,74,.9),0 8px 22px rgba(0,0,0,.55);}
+}
+body.lightbox-open .jukebox-btn{
+  top:12px;
+  left:14px;
+  right:auto;
+  bottom:auto;
+  z-index:105;
+}
+/* Let the last photos, the bottom bar, and the credits rest above the button. */
+body.photos .page{padding-bottom:160px;}
+
+@media (max-width:700px){
+  .jukebox-btn{width:68px;height:68px;}
+  .jukebox-btn svg{width:38px;height:38px;}
+}
+@media (orientation:landscape) and (max-height:540px){
+  .jukebox-btn{width:68px;height:68px;}
+  .jukebox-btn svg{width:36px;height:36px;}
+  body.lightbox-open .jukebox-btn{
+    top:calc(env(safe-area-inset-top,0px) + 8px);
+    left:calc(env(safe-area-inset-left,0px) + 10px);
+    width:64px;
+    height:64px;
+  }
+  body.lightbox-open .jukebox-btn svg{width:32px;height:32px;}
+}
+@media (prefers-reduced-motion:reduce){
+  .jukebox-btn.is-playing,
+  .jukebox-btn.is-loading{
+    animation:none;
+    box-shadow:0 0 0 4px rgba(212,163,74,.85),0 8px 22px rgba(0,0,0,.55);
+  }
+}

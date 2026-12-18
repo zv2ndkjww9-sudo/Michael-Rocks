@@ -26,6 +26,7 @@ https://zv2ndkjww9-sudo.github.io/Michael-Rocks/ (or any other folder or web add
 | peter-paul-and-mary/images/guitars/, peter-paul-and-mary/images/peter-paul-and-mary/ | g01.jpg – g44.jpg, a01.jpg – a31.jpg |
 | assets/ | The M icons, iPad home-screen icon, and fonts |
 | styles.css, manifest.json | Look and feel, and the home-screen app settings |
+| jukebox.js | Round Jukebox button on each artist's Pictures page. Plays that artist's songs one after another, audio only |
 | .nojekyll | Tells GitHub Pages to serve every file exactly as uploaded |
 
 Each artist page works the same way: the home button goes back to the homepage,
@@ -33,7 +34,7 @@ PICTURES opens the photo gallery (2 photos per row, tap one for full screen with
 Prev / Next / Close and swipe), and SONGS & VIDEOS opens the video buttons, which
 play inside the page with a big ✕ CLOSE button.
 
-No audio clip is included (on hold for now).
+On each artist's Pictures page, a round Jukebox button plays that artist's songs one after another (audio only, no video on screen). Tap it again to stop. It is not on the homepage, the artist main pages, or the video pages.
 
 ---
 
