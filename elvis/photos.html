@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@700&amp;family=Nunito:wght@700;800&amp;display=swap">
-<link rel="stylesheet" href="../styles.css?v=3">
+<link rel="stylesheet" href="../styles.css?v=4">
 </head>
 <body class="photos">
 <div class="page" id="top">
@@ -285,8 +285,8 @@
     // preload neighbors
     [idx+1,idx-1].forEach(function(j){ var k=(j+cards.length)%cards.length; var p=new Image(); p.src=cards[k].querySelector('img').getAttribute('src'); });
   }
-  function openLb(i){ show(i); lb.classList.add('open'); document.body.style.overflow='hidden'; }
-  function closeLb(){ lb.classList.remove('open'); img.src=''; document.body.style.overflow=''; }
+  function openLb(i){ show(i); lb.classList.add('open'); document.body.classList.add('lightbox-open'); document.body.style.overflow='hidden'; }
+  function closeLb(){ lb.classList.remove('open'); document.body.classList.remove('lightbox-open'); img.src=''; document.body.style.overflow=''; }
   cards.forEach(function(c,i){ c.addEventListener('click',function(){ openLb(i); }); });
   document.getElementById('lbClose').addEventListener('click',closeLb);
   document.getElementById('lbPrev').addEventListener('click',function(){ show(idx-1); });
@@ -318,5 +318,9 @@
   cm.addEventListener('click',function(e){ if(e.target===cm) cm.classList.remove('open'); });
 })();
 </script>
+<script>
+window.JUKEBOX_VIDEOS=["aNYWl13IWhY", "O6BbL4DrrBo", "xqBdTn3_0Rw", "PpsUOOfb-vE", "ttuVUynl5SU", "GSaxhqJG1Mw", "vGJTaP6anOU", "WrMGGouem3c", "MT3P7p-WNSY", "9179nS0o2sE", "e9BLw4W5KU8", "0SUC8sdP5eI", "zf2VYAtqRe0", "FJ-r0bilzhU", "ZotVMxuXBo0", "qwlrUUyxg9c", "v5SkY9WHekg", "R_ijlnDtKa4", "23zLefwiii4", "KThbNtVCFs4", "LZmUfUBqE-s", "CpKyFTYvhpU", "k-5p5djJAZg", "YZe_8u-rGWE", "u-pP_dCenJA", "zoxsuL_PT9o", "0FT3SmZ_zx0", "NkDbk-egHH4", "PkK7RYm-99o", "ScPqrym58is", "LF5u7b8pAYQ", "X02t8vKLtbw", "LwXu3EWPGdg", "4vAuXP4hIoo", "ixbcvKCl4Jc", "0sc7m7kHrJ0", "wGULJTnV6QI", "mrkD1l7IxIc", "nMIdBzQcsy8", "Uwelrtb8Oho", "O3Bj9fQkvGo", "Z0gx4kPDW0w", "sbI3G7t7pkc", "jVqR2PwX428", "DaNKiyr4FTs", "3KK6sMo8NBY", "CYOUcV7nlN8", "FuvVHJYKfdE", "xA142IsjQiE", "aNDHKAA2ick"];
+</script>
+<script src="../jukebox.js?v=1"></script>
 </body>
 </html>

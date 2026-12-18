@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@700&amp;family=Nunito:wght@700;800&amp;display=swap">
-<link rel="stylesheet" href="../styles.css?v=3">
+<link rel="stylesheet" href="../styles.css?v=4">
 </head>
 <body class="photos">
 <div class="page" id="top">
@@ -194,8 +194,8 @@
     // preload neighbors
     [idx+1,idx-1].forEach(function(j){ var k=(j+cards.length)%cards.length; var p=new Image(); p.src=cards[k].querySelector('img').getAttribute('src'); });
   }
-  function openLb(i){ show(i); lb.classList.add('open'); document.body.style.overflow='hidden'; }
-  function closeLb(){ lb.classList.remove('open'); img.src=''; document.body.style.overflow=''; }
+  function openLb(i){ show(i); lb.classList.add('open'); document.body.classList.add('lightbox-open'); document.body.style.overflow='hidden'; }
+  function closeLb(){ lb.classList.remove('open'); document.body.classList.remove('lightbox-open'); img.src=''; document.body.style.overflow=''; }
   cards.forEach(function(c,i){ c.addEventListener('click',function(){ openLb(i); }); });
   document.getElementById('lbClose').addEventListener('click',closeLb);
   document.getElementById('lbPrev').addEventListener('click',function(){ show(idx-1); });
@@ -227,5 +227,9 @@
   cm.addEventListener('click',function(e){ if(e.target===cm) cm.classList.remove('open'); });
 })();
 </script>
+<script>
+window.JUKEBOX_VIDEOS=["5WyLhwYFgmk", "ly0DTRNaCzU", "J5126CibNsk", "oDd32K-mOVw", "U3NJC18Oi04", "WOHPuY88Ry4", "2_b8IfABRuE", "fJ5DhH8KUZ4", "VZN7Z7aZrgc", "f3aHkpoSqJg", "cPSiK5dCTCU", "S6iKGLDQn6Y", "pjZ75iTk3D0", "HticMenXwzM", "ARI42-dv1Mw", "SPiSYVLFCM8", "aFkcAH-m9W0", "SnEVnvWUJgM", "DZuJivIwV8o", "cVspa860TOg", "fHqrxnkcx_c", "tfp2O9ADwGk", "eJlN9jdQFSc", "KU1X6B2PdHU", "mgXxsoJY9lw"];
+</script>
+<script src="../jukebox.js?v=1"></script>
 </body>
 </html>
