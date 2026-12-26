@@ -7,7 +7,7 @@ https://zv2ndkjww9-sudo.github.io/Michael-Rocks/ (or any other folder or web add
 
 | File / folder | What it is |
 |---|---|
-| index.html | Homepage: the M icon, "Michael Rocks!" and four big artist tiles in a 2×2 grid (Elvis, Johnny Cash, Buddy Holly, Peter, Paul & Mary) |
+| index.html | Homepage: the M icon, "Michael Rocks!" and five big artist tiles (Elvis, Johnny Cash, Buddy Holly, Peter, Paul & Mary, Michael Bublé) |
 | elvis/index.html | Elvis main page: ELVIS banner, big photo, PICTURES and SONGS & VIDEOS cards |
 | elvis/photos.html | 50 guitar photos + 100 Elvis photos (150 total), tap any photo for full screen |
 | elvis/videos.html | 50 video buttons (Hound Dog first, Blue Suede Shoes second), plays inside the page |
@@ -24,6 +24,10 @@ https://zv2ndkjww9-sudo.github.io/Michael-Rocks/ (or any other folder or web add
 | peter-paul-and-mary/photos.html | 44 guitar photos + 31 Peter, Paul & Mary photos (75 total) |
 | peter-paul-and-mary/videos.html | 40 video buttons (Puff, The Magic Dragon first), plays inside the page |
 | peter-paul-and-mary/images/guitars/, peter-paul-and-mary/images/peter-paul-and-mary/ | g01.jpg – g44.jpg, a01.jpg – a31.jpg |
+| michael-buble/index.html | Michael Bublé main page: banner, big photo, PICTURES and SONGS & VIDEOS cards |
+| michael-buble/photos.html | 44 on-stage photos + 31 Michael Bublé photos (75 total) |
+| michael-buble/videos.html | 40 video buttons (Feeling Good first), plays inside the page |
+| michael-buble/images/michael-buble/ | s01.jpg – s44.jpg, a01.jpg – a31.jpg |
 | assets/ | The M icons, iPad home-screen icon, and fonts |
 | styles.css, manifest.json | Look and feel, and the home-screen app settings |
 | jukebox.js | Round Jukebox button on each artist's Pictures page. Plays that artist's songs one after another, audio only |
@@ -57,7 +61,7 @@ You only need a web browser. No coding.
 1. Unzip michael-rocks-site.zip on your computer. You get a folder called site.
 2. Open the folder site so you can see what's **inside** it:
    index.html, styles.css, manifest.json, README.md, assets, elvis,
-   johnny-cash, buddy-holly, peter-paul-and-mary.
+   johnny-cash, buddy-holly, peter-paul-and-mary, michael-buble.
 3. On GitHub, in your repository, click **Add file**, then **Upload files**.
 4. Select everything inside site (the files **and** the folders)
    and drag it onto the GitHub page. Upload the **contents**, not the site folder itself,
